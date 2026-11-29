@@ -1,6 +1,3 @@
----
-noteID: ad2fa7f3-4387-4a81-87cf-268eadd6c80d
----
 ![NanoCorp](https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/a048c0ff-74f6-439a-be9b-fb2580aaa383.png)
 
 ```sh
@@ -246,7 +243,8 @@ SMB         10.129.243.199  445    DC01             [+] Run the following comman
 ```
 
 Manipulando la web, nos encontramos un subdominio llamado `hire.nanocorp.htb`. Lo añadimos al `/etc/hosts`.
-![[Pasted image 20261125183933.png]]
+
+<img width="2524" height="1282" alt="imagen" src="https://github.com/user-attachments/assets/d071c096-0130-47ac-82dc-b18abe9a7ee4" />
 
 Vemos que podemos añadir archivos zip. Podemos tratar de configurar uno malicioso para que podamos intentar de capturar un `NTLMv2`. 
 El `CVE-2025-24054` encaja con el robo de respuestas NTLM mediante un ZIP. Afecta a Windows Explorer: un archivo .library-ms malicioso apunta a una ruta SMB y puede provocar la autenticación al extraer el ZIP o al interactuar con el archivo. Tu ZIP actual lleva un .lnk; ese acceso directo no prueba esta CVE y normalmente requiere que alguien lo abra.
@@ -306,7 +304,8 @@ Creado: captura.zip → documento.library-ms → \\10.10.14.73\share
 ```
 
 Ahora, antes de subir el archivo, ponemos `Responder` en escucha.
-![[Pasted image 20261125184636.png]]
+
+<img width="2520" height="1172" alt="imagen" src="https://github.com/user-attachments/assets/b4be79ea-e73a-4194-a58d-c3bf926f71ad" />
 
 ```sh
 ╭─ root [at] exegol-htb 🎭 [on]  /home/htb/labs/NanoCorp
@@ -456,10 +455,12 @@ RustHound-CE Enumeration Completed at 12:26:00 on 11/28/26! Happy Graphing!
 ```
 
 Ahora, subiremos la información recolectada a `Bloodhound` para verlo todo de forma gráfica.
-![[Pasted image 20261128123004.png]]
+
+<img width="2488" height="1180" alt="imagen" src="https://github.com/user-attachments/assets/1857bb17-d533-404e-8c9f-a61a4f528426" />
 
 Ahora nos centraremos en el path de arriba (ya que tenemos las credenciales de `web_svc`, para poder adquirir acceso al sistema.
-![[Pasted image 20261128123130.png]]
+
+<img width="2498" height="392" alt="imagen" src="https://github.com/user-attachments/assets/51451d85-8655-4dd2-9839-4963c7f89471" />
 
 Para llevarlo a cabo, hay que añadirnos al grupo de `IT_Support` y luego cambiarle la contraseña a la cuenta de `monitoring_svc`.
 ```sh
@@ -1164,5 +1165,3 @@ SMB         10.129.243.199  445    DC01             [+] nanocorp.htb\administrat
 SMB         10.129.243.199  445    DC01             [+] Executed command via smbexec
 SMB         10.129.243.199  445    DC01             nt authority\system
 ```
-
-codex resume 01a221db-be65-7af3-9889-9afb04835031
