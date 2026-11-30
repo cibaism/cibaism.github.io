@@ -1,6 +1,3 @@
----
-noteID: 4bdc3a00-f3c5-4751-b4d1-8012b555c6e8
----
 ![WifineticTwo](https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/9e4d90cd-2086-4756-b4ef-0ca5d487e230.png)
 
 ```sh
@@ -211,7 +208,8 @@ Nmap done: 1 IP address (1 host up) scanned in 53.38 seconds
 ```
 
 Viendo que tenemos el puerto `8080` abierto con un servicio web, vamos a ver de que se trata.
-![[Pasted image 20261129185043.png]]
+
+<img width="2524" height="1082" alt="imagen" src="https://github.com/user-attachments/assets/c8a12f31-fd45-4ea4-9597-75b39fa3d2af" />
 
 Se trata de un OpenPLC. Este es la interfaz web integrada que permite administrar, monitorear y ejecutar programas de PLC desde un navegador. 
 Revisando el siguiente post: https://openplc.discussion.community/post/cannot-login-with-login-password-11874352, podemos ver que las contraseñas por defecto son las siguientes.
@@ -220,7 +218,8 @@ openplc / openplc
 ```
 
 Tras probarlas, vemos que funcionan y podemos acceder al portal.
-![[Pasted image 20261129185403.png]]
+
+<img width="2516" height="1274" alt="imagen" src="https://github.com/user-attachments/assets/ddfb5559-1938-42ff-bb30-f7ef24872830" />
 
 Tras buscar en internet, vemos que existe el `CVE-2021-47770` que permite la ejecución remota de comandos en el sistema y la oportunidad de ganar acceso a el.
 Exploit: https://www.exploit-db.com/exploits/49803
