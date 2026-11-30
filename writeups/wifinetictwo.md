@@ -224,7 +224,7 @@ Tras probarlas, vemos que funcionan y podemos acceder al portal.
 Tras buscar en internet, vemos que existe el `CVE-2021-47770` que permite la ejecución remota de comandos en el sistema y la oportunidad de ganar acceso a el.
 Exploit: https://www.exploit-db.com/exploits/49803
 
->[!info] Para que el exploit funcione, he realizado los siguientes cambios:
+>Para que el exploit funcione, he realizado los siguientes cambios:
 >- Cambié el archivo que se compila de 681871.st a blank_program.st .
 >- Quité las dos cookies de sesión pegadas en el código. Las peticiones a /upload-program y /hardware ahora reutilizan la sesión autenticada de requests.Session() .
 >- Añadí mensajes con el código HTTP y la URL de las etapas de subida, activación, hardware, compilación, dashboard e inicio del PLC.
@@ -426,7 +426,6 @@ BSS 02:00:00:00:01:00(on wlan0)
 ```
 
 Vemos que hay un SSID llamado `plcrouter`, que está configurado con un `WPS 1.0`. Esto puede ser suceptible a un ataque llamado `Pixie Dust attack.`
->[!info] 
 >Pixie Dust es un ataque contra WPS, el mecanismo que permite conectar dispositivos a una red Wi-Fi usando un PIN. Algunos puntos de acceso generan valores aleatorios débiles durante el intercambio WPS. Si ocurre, el atacante puede capturar ese intercambio y probar los PIN posibles fuera de línea, sin ir probando cada uno contra el router. Si recupera el PIN, puede obtener la clave WPA de la red.
 
 Para llevar a cabo el ataque debemos descargar la herramienta llamada `OneShot` (https://raw.githubusercontent.com/fulvius31/OneShot/master/oneshot.py). A continuación, hay que conseguir el `BSSID` de la interfaz.
