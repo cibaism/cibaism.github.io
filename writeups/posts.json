@@ -99,5 +99,26 @@
     ],
     "summary": "Captura y crackeo de NetNTLMv2 mediante un ZIP con un archivo .library-ms (CVE-2025-24071), abuso de ACLs para obtener acceso WinRM y escalada a SYSTEM mediante Checkmk (CVE-2024-0670). La cadena termina con la incorporación de web_svc a Domain Admins y el volcado de NTDS y secretos LSA.",
     "icon": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/a048c0ff-74f6-439a-be9b-fb2580aaa383.png"
+  },
+  {
+    "slug": "wifinetictwo",
+    "title": "WifineticTwo",
+    "date": "2026-11-29",
+    "category": "HTB Machine",
+    "difficulty": "Medium",
+    "os": "Linux",
+    "tags": [
+      "Linux",
+      "OpenPLC",
+      "CVE-2021-47770",
+      "RCE",
+      "Wi-Fi",
+      "WPS",
+      "Pixie Dust",
+      "OpenWrt",
+      "SSH"
+    ],
+    "summary": "Acceso inicial mediante credenciales por defecto de OpenPLC y RCE autenticada (CVE-2021-47770). Recuperación de la clave WPA mediante WPS y Pixie Dust, conexión a la red inalámbrica interna y acceso root por SSH a un router OpenWrt sin contraseña.",
+    "icon": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/9e4d90cd-2086-4756-b4ef-0ca5d487e230.png"
   }
 ]
